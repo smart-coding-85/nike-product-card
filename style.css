@@ -1,0 +1,795 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+    padding: 40px 20px;
+    gap: 40px;
+    overflow-x: hidden;
+    perspective: 1000px;
+}
+
+/* ===== BACKGROUND PARTICLES ===== */
+.bg-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.bg-particles .particle {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    transition: transform 0.3s ease-out;
+    background: #9bdc28;
+}
+
+.bg-particles .particle:nth-child(1) {
+    top: 10%;
+    left: 10%;
+    animation: floatParticle 8s ease-in-out infinite;
+}
+
+.bg-particles .particle:nth-child(2) {
+    top: 60%;
+    right: 10%;
+    animation: floatParticle 10s ease-in-out infinite reverse;
+}
+
+.bg-particles .particle:nth-child(3) {
+    bottom: 10%;
+    left: 30%;
+    animation: floatParticle 12s ease-in-out infinite;
+}
+
+.bg-particles .particle:nth-child(4) {
+    top: 30%;
+    right: 30%;
+    animation: floatParticle 9s ease-in-out infinite reverse;
+}
+
+.bg-particles .particle:nth-child(5) {
+    bottom: 30%;
+    right: 20%;
+    animation: floatParticle 11s ease-in-out infinite;
+}
+
+@keyframes floatParticle {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -30px) scale(1.1); }
+    50% { transform: translate(-20px, 20px) scale(0.9); }
+    75% { transform: translate(20px, 30px) scale(1.05); }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 50px;
+    max-width: 1200px;
+    width: 100%;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* ===== CARD WRAPPER (3D CONTEXT) ===== */
+.card-wrapper {
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+}
+
+/* ===== CARD BASE ===== */
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    height: 450px;
+    background: linear-gradient(145deg, #1e1e2e, #252538);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: box-shadow 0.6s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* ===== UNIFIED COLOR SCHEME (Same for all cards) ===== */
+.card:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #9bdc28, #7cb518);
+    clip-path: circle(150px at 80% 20%);
+    transition: 0.5s ease-in-out;
+    z-index: 2;
+}
+
+.card:hover:before {
+    clip-path: circle(350px at 80% -20%);
+}
+
+.card .card-glow {
+    background: radial-gradient(circle at 80% 20%, rgba(155, 220, 40, 0.3), transparent 50%);
+}
+
+.card .floating-particles span {
+    background: #9bdc28;
+    box-shadow: 0 0 10px #9bdc28;
+}
+
+.card:hover {
+    box-shadow: 
+        0 50px 80px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 0 60px rgba(155, 220, 40, 0.2);
+}
+
+.card .contentBx .size span:hover,
+.card .contentBx .size span.active {
+    background: #9bdc28;
+    color: #111;
+    box-shadow: 0 5px 20px rgba(155, 220, 40, 0.4);
+}
+
+.card .contentBx .btn-buy {
+    background: linear-gradient(135deg, #9bdc28, #7cb518);
+    box-shadow: 0 10px 30px rgba(155, 220, 40, 0.3);
+    color: #111;
+}
+
+.card .contentBx .btn-buy svg {
+    stroke: #111;
+}
+
+/* ===== ANIMATION VARIANT 1: FLOAT ===== */
+.card[data-animation="float"] {
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0) rotateX(0deg) rotateY(0deg);
+    }
+    25% {
+        transform: translateY(-15px) rotateX(2deg) rotateY(-2deg);
+    }
+    50% {
+        transform: translateY(-25px) rotateX(0deg) rotateY(0deg);
+    }
+    75% {
+        transform: translateY(-15px) rotateX(-2deg) rotateY(2deg);
+    }
+}
+
+.card[data-animation="float"] .imgBx img {
+    animation: shoeFloatVariant 4s ease-in-out infinite;
+}
+
+@keyframes shoeFloatVariant {
+    0%, 100% {
+        transform: translate(-50%, -50%) rotate(-25deg) translateY(0);
+        filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.4));
+    }
+    50% {
+        transform: translate(-50%, -50%) rotate(-20deg) translateY(-20px) scale(1.05);
+        filter: drop-shadow(0 50px 60px rgba(0, 0, 0, 0.3));
+    }
+}
+
+.card[data-animation="float"]:hover {
+    animation-play-state: paused;
+}
+
+.card[data-animation="float"]:hover .imgBx img {
+    animation-play-state: paused;
+}
+
+/* ===== ANIMATION VARIANT 2: SWING ===== */
+.card[data-animation="swing"] {
+    animation: cardSwing 3s ease-in-out infinite;
+    transform-origin: top center;
+}
+
+@keyframes cardSwing {
+    0%, 100% {
+        transform: rotateZ(0deg) rotateY(0deg);
+    }
+    25% {
+        transform: rotateZ(3deg) rotateY(5deg);
+    }
+    75% {
+        transform: rotateZ(-3deg) rotateY(-5deg);
+    }
+}
+
+.card[data-animation="swing"] .imgBx img {
+    animation: shoeSwingVariant 3s ease-in-out infinite;
+}
+
+@keyframes shoeSwingVariant {
+    0%, 100% {
+        transform: translate(-50%, -50%) rotate(-25deg);
+    }
+    25% {
+        transform: translate(-45%, -50%) rotate(-30deg) rotateY(10deg);
+    }
+    75% {
+        transform: translate(-55%, -50%) rotate(-20deg) rotateY(-10deg);
+    }
+}
+
+.card[data-animation="swing"]:hover {
+    animation-play-state: paused;
+}
+
+.card[data-animation="swing"]:hover .imgBx img {
+    animation-play-state: paused;
+}
+
+/* ===== ANIMATION VARIANT 3: PULSE ===== */
+.card[data-animation="pulse"] {
+    animation: cardPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes cardPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 
+            0 25px 50px rgba(0, 0, 0, 0.5),
+            0 0 0 1px rgba(255, 255, 255, 0.05),
+            0 0 30px rgba(155, 220, 40, 0.1);
+    }
+    50% {
+        transform: scale(1.03);
+        box-shadow: 
+            0 35px 70px rgba(0, 0, 0, 0.5),
+            0 0 0 1px rgba(255, 255, 255, 0.1),
+            0 0 60px rgba(155, 220, 40, 0.3);
+    }
+}
+
+.card[data-animation="pulse"]:before {
+    animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.2);
+    }
+}
+
+.card[data-animation="pulse"]:hover:before {
+    animation: none;
+}
+
+.card[data-animation="pulse"] .card-glow {
+    animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.card[data-animation="pulse"] .imgBx img {
+    animation: shoePulseVariant 2.5s ease-in-out infinite;
+}
+
+@keyframes shoePulseVariant {
+    0%, 100% {
+        transform: translate(-50%, -50%) rotate(-25deg) scale(1);
+        filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.4));
+    }
+    50% {
+        transform: translate(-50%, -50%) rotate(-25deg) scale(1.08);
+        filter: drop-shadow(0 40px 50px rgba(155, 220, 40, 0.3));
+    }
+}
+
+.card[data-animation="pulse"]:hover {
+    animation-play-state: paused;
+}
+
+.card[data-animation="pulse"]:hover .imgBx img {
+    animation-play-state: paused;
+}
+
+/* ===== CARD SHINE EFFECT ===== */
+.card-shine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 200;
+    border-radius: 24px;
+    transition: background 0.2s ease;
+}
+
+/* ===== CARD 3D SHADOW ===== */
+.card-3d-shadow {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: -20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 24px;
+    filter: blur(30px);
+    z-index: -1;
+    transition: transform 0.3s ease;
+    transform-style: preserve-3d;
+    transform: translateZ(-50px);
+}
+
+/* ===== FLOATING PARTICLES ===== */
+.floating-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 150;
+    overflow: hidden;
+}
+
+.floating-particles span {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: sparkle 3s ease-in-out infinite;
+    opacity: 0;
+}
+
+.card:hover .floating-particles span {
+    opacity: 1;
+}
+
+.floating-particles span:nth-child(1) {
+    top: 20%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.floating-particles span:nth-child(2) {
+    top: 30%;
+    right: 25%;
+    animation-delay: 0.5s;
+}
+
+.floating-particles span:nth-child(3) {
+    top: 15%;
+    left: 60%;
+    animation-delay: 1s;
+}
+
+@keyframes sparkle {
+    0%, 100% { 
+        transform: translateY(0) scale(0); 
+        opacity: 0;
+    }
+    25% { 
+        transform: translateY(-20px) scale(1); 
+        opacity: 1;
+    }
+    50% { 
+        transform: translateY(-40px) scale(0.8); 
+        opacity: 0.8;
+    }
+    75% { 
+        transform: translateY(-60px) scale(0.4); 
+        opacity: 0.4;
+    }
+}
+
+/* ===== CARD GLOW EFFECT ===== */
+.card-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.card:hover .card-glow {
+    opacity: 1;
+}
+
+/* ===== BRAND WATERMARK ===== */
+.card:after {
+    content: 'Nike';
+    position: absolute;
+    top: 30%;
+    left: -20%;
+    font-size: 10em;
+    font-weight: 800;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.03);
+    z-index: 3;
+    pointer-events: none;
+    user-select: none;
+    transform: translateZ(20px);
+}
+
+/* ===== IMAGE BOX ===== */
+.card .imgBx {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    width: 100%;
+    height: 220px;
+    transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+}
+
+.card:hover .imgBx {
+    top: 0%;
+    transform: translateY(0%) translateZ(50px);
+}
+
+.card .imgBx img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-25deg);
+    width: 270px;
+    transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.4));
+    transform-style: preserve-3d;
+}
+
+.card:hover .imgBx img {
+    animation: none !important;
+    transform: translate(-50%, -50%) rotate(-15deg) scale(1.1);
+    filter: drop-shadow(0 50px 50px rgba(0, 0, 0, 0.5));
+}
+
+/* ===== CONTENT BOX ===== */
+.card .contentBx {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    text-align: center;
+    transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 90;
+    padding: 0 20px 20px;
+    transform-style: preserve-3d;
+}
+
+.card:hover .contentBx {
+    height: 260px;
+    transform: translateZ(30px);
+}
+
+/* Badge */
+.contentBx .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contentBx .badge.anim-badge {
+    background: rgba(155, 220, 40, 0.2);
+    border-color: rgba(155, 220, 40, 0.4);
+    animation: animBadgeGlow 2s ease-in-out infinite;
+}
+
+@keyframes animBadgeGlow {
+    0%, 100% { 
+        box-shadow: 0 0 10px rgba(155, 220, 40, 0.3);
+    }
+    50% { 
+        box-shadow: 0 0 20px rgba(155, 220, 40, 0.6);
+    }
+}
+
+/* Title */
+.card .contentBx h2 {
+    position: relative;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    color: #fff;
+    margin: 0;
+    transform: translateZ(20px);
+}
+
+/* Price */
+.contentBx .price {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 5px 0;
+    opacity: 0;
+    transform: translateY(20px) translateZ(0);
+    transition: 0.5s ease;
+}
+
+.card:hover .contentBx .price {
+    opacity: 1;
+    transform: translateY(0) translateZ(25px);
+    transition-delay: 0.2s;
+}
+
+.contentBx .price .old-price {
+    text-decoration: line-through;
+    opacity: 0.5;
+    font-weight: 400;
+    font-size: 0.9rem;
+    margin-right: 8px;
+}
+
+/* Size & Color Sections */
+.card .contentBx .size,
+.card .contentBx .color {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 20px;
+    transition: 0.5s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) rotateX(-20deg);
+    transform-style: preserve-3d;
+}
+
+.card:hover .contentBx .size {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) rotateX(0) translateZ(20px);
+    transition-delay: 0.3s;
+}
+
+.card:hover .contentBx .color {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) rotateX(0) translateZ(20px);
+    transition-delay: 0.4s;
+}
+
+.card .contentBx .size h3,
+.card .contentBx .color h3 {
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 400;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-right: 10px;
+}
+
+/* Size Options */
+.card .contentBx .size span {
+    width: 32px;
+    height: 32px;
+    text-align: center;
+    line-height: 32px;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-block;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 0 4px;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transform-style: preserve-3d;
+}
+
+.card .contentBx .size span:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-5px) translateZ(10px);
+}
+
+.card .contentBx .size span.active {
+    transform: translateY(-3px) translateZ(15px);
+}
+
+/* Color Options */
+.card .contentBx .color span {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    border: 3px solid transparent;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transform-style: preserve-3d;
+}
+
+.card .contentBx .color span:hover {
+    transform: scale(1.2) translateZ(15px) rotateY(180deg);
+}
+
+.card .contentBx .color span.active {
+    border-color: #fff;
+    transform: scale(1.1) translateZ(10px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Color Swatches */
+.card .contentBx .color span[data-color="lime"] { background: linear-gradient(135deg, #9bdc28, #7cb518); }
+.card .contentBx .color span[data-color="cyan"] { background: linear-gradient(135deg, #03a9f4, #0288d1); }
+.card .contentBx .color span[data-color="pink"] { background: linear-gradient(135deg, #e91e63, #c2185b); }
+.card .contentBx .color span[data-color="purple"] { background: linear-gradient(135deg, #9c27b0, #7b1fa2); }
+.card .contentBx .color span[data-color="orange"] { background: linear-gradient(135deg, #ff9800, #f57c00); }
+.card .contentBx .color span[data-color="gold"] { background: linear-gradient(135deg, #ffc107, #ffa000); }
+
+/* ===== BUY BUTTON ===== */
+.card .contentBx .btn-buy {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    margin-top: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    opacity: 0;
+    transform: translateY(30px) rotateX(-30deg);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+    overflow: hidden;
+    position: relative;
+}
+
+.card .contentBx .btn-buy::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: 0.5s;
+}
+
+.card .contentBx .btn-buy:hover::before {
+    left: 100%;
+}
+
+.card:hover .contentBx .btn-buy {
+    opacity: 1;
+    transform: translateY(0) rotateX(0) translateZ(40px);
+    transition-delay: 0.5s;
+}
+
+.card .contentBx .btn-buy:hover {
+    box-shadow: 0 20px 50px rgba(155, 220, 40, 0.4);
+}
+
+.btn-buy .btn-text {
+    transition: transform 0.3s ease;
+}
+
+.btn-buy .btn-icon {
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.btn-buy:hover .btn-icon {
+    transform: translateX(5px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .container {
+        gap: 40px;
+        padding: 10px;
+    }
+    
+    .card {
+        height: 420px;
+    }
+    
+    .card:hover .contentBx {
+        height: 240px;
+    }
+    
+    .bg-particles .particle {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 400px) {
+    .card {
+        max-width: 280px;
+        height: 400px;
+    }
+    
+    .card .imgBx img {
+        width: 220px;
+    }
+    
+    .card .contentBx h2 {
+        font-size: 1.2rem;
+    }
+}
+
+/* ===== FOCUS STATES FOR ACCESSIBILITY ===== */
+.card .contentBx .size span:focus,
+.card .contentBx .color span:focus,
+.card .contentBx .btn-buy:focus {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .card .imgBx img {
+        animation: none !important;
+    }
+    
+    .bg-particles .particle {
+        animation: none !important;
+    }
+    
+    .card[data-animation="float"],
+    .card[data-animation="swing"],
+    .card[data-animation="pulse"] {
+        animation: none !important;
+    }
+}
